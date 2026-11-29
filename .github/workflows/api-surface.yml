@@ -23,6 +23,7 @@ on:
     types: [opened, reopened, synchronize, ready_for_review]
     branches:
       - main
+      - develop
   workflow_dispatch:
     inputs:
       modules:
