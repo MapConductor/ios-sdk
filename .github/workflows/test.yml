@@ -28,9 +28,11 @@ on:
     types: [opened, reopened, synchronize, ready_for_review]
     branches:
       - main
+      - develop
   push:
     branches:
       - main
+      - develop
   workflow_dispatch:
 
 concurrency:
@@ -40,7 +42,8 @@ concurrency:
 jobs:
   unit-test:
     if: github.event.pull_request.draft == false
-    runs-on: macos-15
+    # Xcode 27 は macos-* ラベルには無く、専用のイメージ（macOS 27）にある。
+    runs-on: xcode-27
     name: ios-sdk-core tests
 
     steps:
