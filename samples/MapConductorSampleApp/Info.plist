@@ -32,6 +32,18 @@
 	<string>$(MAPTILER_API_KEY)</string>
 	<key>LONGDO_API_KEY</key>
 	<string>$(LONGDO_API_KEY)</string>
+	<key>MC_CLOUD_ENDPOINT</key>
+	<string>$(MC_CLOUD_ENDPOINT)</string>
+	<key>MC_FIREBASE_API_KEY</key>
+	<string>$(MC_FIREBASE_API_KEY)</string>
+	<key>MC_FIREBASE_APP_ID</key>
+	<string>$(MC_FIREBASE_APP_ID)</string>
+	<key>MC_FIREBASE_PROJECT_ID</key>
+	<string>$(MC_FIREBASE_PROJECT_ID)</string>
+	<key>MC_FIREBASE_SENDER_ID</key>
+	<string>$(MC_FIREBASE_SENDER_ID)</string>
+	<key>MC_APPCHECK_DEBUG_TOKEN</key>
+	<string>$(MC_APPCHECK_DEBUG_TOKEN)</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>maps</string>

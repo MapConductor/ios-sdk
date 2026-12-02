@@ -45,6 +45,9 @@ packages:
   ZIPFoundation:
     url: https://github.com/weichsel/ZIPFoundation
     version: 0.9.19
+  firebase-ios-sdk:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 12.0.0
 
 targets:
   MapConductorSampleApp:
@@ -56,6 +59,12 @@ targets:
           - "pages/polygon/holes"
           - "ContentView 2.swift"
       - path: Resources/antennas
+        type: folder
+        buildPhase: resources
+      - path: Resources/arakawa
+        type: folder
+        buildPhase: resources
+      - path: Resources/gbif-icons
         type: folder
         buildPhase: resources
     resources:
@@ -130,6 +139,8 @@ targets:
         product: GoogleMaps
       - package: ZIPFoundation
         product: ZIPFoundation
+      - package: firebase-ios-sdk
+        product: FirebaseAppCheck
 
   MapConductorSampleAppUITests:
     type: bundle.ui-testing
