@@ -103,6 +103,7 @@ struct DemoAppScreen: View {
 
                 SidebarItem(id: "vector-style", title: "Style Adjustments"),
                 SidebarItem(id: "offline-map", title: "Offline Map"),
+                SidebarItem(id: "arakawa-flood", title: "If the Arakawa Floods (PLATEAU)"),
             ]
         ),
         SidebarSection(
@@ -122,6 +123,11 @@ struct DemoAppScreen: View {
             id: "kml",
             title: "KML",
             items: [SidebarItem(id: "kml-layer", title: "KML Layer")]
+        ),
+        SidebarSection(
+            id: "cloud",
+            title: "Cloud",
+            items: [SidebarItem(id: "gbif-japan", title: "Biodiversity in Japan (GBIF)")]
         )
     ]
 
@@ -193,6 +199,10 @@ struct DemoAppScreen: View {
                     BasicGeoJSONMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "geojson-layer":
                     GeoJSONLayerMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
+                case "arakawa-flood":
+                    ArakawaFloodPage(onToggleSidebar: navigationViewModel.toggleSidebar)
+                case "gbif-japan":
+                    GbifBiodiversityPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "kml-layer":
                     KMLLayerMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "polygon-basic":
