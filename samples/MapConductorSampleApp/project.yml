@@ -67,8 +67,10 @@ targets:
       - path: Resources/gbif-icons
         type: folder
         buildPhase: resources
-    resources:
-      - Resources/Assets.xcassets
+      # The carrier icons of the antenna page. (A target-level `resources:` key is
+      # not an XcodeGen option and was silently ignored, so they never shipped.)
+      - path: Resources/Assets.xcassets
+        buildPhase: resources
     postBuildScripts:
       - name: Copy Sample PNG Resources
         script: |

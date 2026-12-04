@@ -76,6 +76,7 @@
 		56AAABDA4A3F2F7B7D1BBC8B /* VisibleRegionMapComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47498C58CDEE0E9CF7342A52 /* VisibleRegionMapComponent.swift */; };
 		57170F6394EBFE012560B267 /* DemoMapPageScaffold.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D4F852BF6BEE5EB887B62B /* DemoMapPageScaffold.swift */; };
 		58EDB1BF6B43FC714812ED94 /* SpiderfyUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47EF2B7EE37AC5A382BFA399 /* SpiderfyUITests.swift */; };
+		593661D0F3B0ECCF4A484724 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 785ABC1193D3F89DAC31773A /* Assets.xcassets */; };
 		5A53C030EE4F908F7FC106C8 /* CameraRestrictionPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55FF87F1B16C72C5140C208F /* CameraRestrictionPage.swift */; };
 		5CD70B173904DF4D66124FFD /* StreetTreePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01356819105AD9E20DE6BD30 /* StreetTreePage.swift */; };
 		5D389D96A80C37356179AEE2 /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B3C8F4443CED133798AA355 /* DemoData.swift */; };
@@ -319,6 +320,7 @@
 		71603F4704CD2F7AD581A0D3 /* PostOfficeClusterMapComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostOfficeClusterMapComponent.swift; sourceTree = "<group>"; };
 		73E26429303A139633A520F2 /* A2DBubbleProbeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = A2DBubbleProbeUITests.swift; sourceTree = "<group>"; };
 		77220E1AEF5EA1875A979D02 /* StyledBubbleUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyledBubbleUITests.swift; sourceTree = "<group>"; };
+		785ABC1193D3F89DAC31773A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		78FB7B1699E13C53108BF653 /* OpenMobileMapsDeviceSweepUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenMobileMapsDeviceSweepUITests.swift; sourceTree = "<group>"; };
 		79A12BB5733A9219AF9BC32E /* SelectedProviderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectedProviderStore.swift; sourceTree = "<group>"; };
 		7C878252AEEAFC99FEC69A95 /* RasterLayerPageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RasterLayerPageViewModel.swift; sourceTree = "<group>"; };
@@ -668,6 +670,14 @@
 			path = boston;
 			sourceTree = "<group>";
 		};
+		6246A6E12E629163D8EDEA4A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				785ABC1193D3F89DAC31773A /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		66F057D7C8D553DE9D8C0141 /* offlinemap */ = {
 			isa = PBXGroup;
 			children = (
@@ -686,6 +696,7 @@
 				235AB049C99B9DBDDCB6F29D /* Benchmarks */,
 				03FE199E9B83358035F7AE46 /* Config */,
 				BF6BE4052C3F7CC23A00E56C /* Packages */,
+				6246A6E12E629163D8EDEA4A /* Resources */,
 				358A74F0CE83FABD33E281FD /* Sources */,
 				E004F0A022CC2E77F66B45A1 /* UITests */,
 				822B1C2F592366C166DFD730 /* Products */,
@@ -1289,6 +1300,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				593661D0F3B0ECCF4A484724 /* Assets.xcassets in Resources */,
 				BC3E4A0045A6ACDD9EF8968F /* antennas in Resources */,
 				DDC0C620A2D9291B937030D7 /* arakawa in Resources */,
 				2C7862C471674A8D4090E4C5 /* gbif-icons in Resources */,
