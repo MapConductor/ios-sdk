@@ -232,6 +232,11 @@ struct GbifBiodiversityPage: View {
                     }
                 }
 
+                if loading {
+                    QueryingOverlay()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+
                 panel
             }
         }
@@ -451,5 +456,34 @@ private struct SpeciesBubble: View {
                 .foregroundColor(.secondary)
         }
         .frame(width: 240, alignment: .leading)
+    }
+}
+
+/// Shown over the middle of the map while BigQuery answers. It appears after
+/// 150 ms so that a quick answer does not flash, and it takes no touches, so the
+/// map can still be moved, which starts the next query.
+private struct QueryingOverlay: View {
+    @State private var visible = false
+
+    var body: some View {
+        ZStack {
+            if visible {
+                VStack(spacing: 10) {
+                    ProgressView()
+                    Text("Querying BigQuery…").font(.callout)
+                }
+                .padding(.horizontal, 20).padding(.vertical, 16)
+                .background(Color(UIColor.systemBackground))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .shadow(color: .black.opacity(0.25), radius: 12, y: 2)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("gbif-querying")
+            }
+        }
+        .allowsHitTesting(false)
+        .task {
+            try? await Task.sleep(nanoseconds: 150_000_000)
+            visible = true
+        }
     }
 }
