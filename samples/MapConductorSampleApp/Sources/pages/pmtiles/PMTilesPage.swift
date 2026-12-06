@@ -22,6 +22,15 @@ import SwiftUI
  the device for one that cannot. "Raster" shows USGS imagery of Mount Whitney
  through `PMTilesRasterLayer`. Both read only the ranges of the archive that
  the visible tiles need. android-sdk's `PMTilesPage` is the same page.
+
+ "Download" keeps the area around the centre of the map on the device: for
+ the vector archive an offline package (tiles, glyphs), for the raster one a
+ small PMTiles archive cut out of the remote one. With "Airplane mode" on,
+ only what was downloaded is drawn.
+
+ For runs without a finger: `--pmtilesAirplane` starts in airplane mode, and
+ `--pmtilesAutoDownload` presses Download once the map has settled, and
+ `--pmtilesCenter <lat>,<lon>[,<zoom>]` starts somewhere else.
  */
 struct PMTilesPage: View {
     let onToggleSidebar: () -> Void
@@ -66,11 +75,27 @@ struct PMTilesPage: View {
         var camera: MapCameraPosition {
             switch self {
             case .vector:
-                return MapCameraPosition(position: GeoPoint(latitude: 43.7696, longitude: 11.2558), zoom: 14.0)
+                return MapCameraPosition(
+                    position: Self.launchCenter?.point ?? GeoPoint(latitude: 43.7696, longitude: 11.2558),
+                    zoom: Self.launchCenter?.zoom ?? 14.0
+                )
             case .raster:
-                return MapCameraPosition(position: GeoPoint(latitude: 36.5785, longitude: -118.2923), zoom: 13.0)
+                return MapCameraPosition(
+                    position: Self.launchCenter?.point ?? GeoPoint(latitude: 36.5785, longitude: -118.2923),
+                    zoom: Self.launchCenter?.zoom ?? 13.0
+                )
             }
         }
+
+        /// `--pmtilesCenter <lat>,<lon>[,<zoom>]` looks somewhere else, for a
+        /// run that wants the edge of what was downloaded on screen.
+        private static let launchCenter: (point: GeoPoint, zoom: Double?)? = {
+            let args = ProcessInfo.processInfo.arguments
+            guard let index = args.firstIndex(of: "--pmtilesCenter"), index + 1 < args.count else { return nil }
+            let parts = args[index + 1].split(separator: ",").compactMap { Double($0) }
+            guard parts.count == 2 || parts.count == 3 else { return nil }
+            return (GeoPoint(latitude: parts[0], longitude: parts[1]), parts.count == 3 ? parts[2] : nil)
+        }()
 
         /// `--pmtilesMode raster` starts on the imagery, for a run that wants it.
         static func fromLaunch() -> Mode {
@@ -136,13 +161,17 @@ struct PMTilesPage: View {
                             RasterLayer(state: layer)
                         }
                     case .raster:
-                        PMTilesRasterLayer(
-                            url: PMTilesSamples.rasterURL,
-                            attribution: "USGS",
-                            onError: { error in
-                                rasterMessage = "the archive could not be opened: \(error)"
-                            }
-                        )
+                        // The cut-out archive when there is one; offline
+                        // without one there is nothing to show.
+                        if let url = viewModel.rasterURL {
+                            PMTilesRasterLayer(
+                                url: url,
+                                attribution: "USGS",
+                                onError: { error in
+                                    rasterMessage = "the archive could not be opened: \(error)"
+                                }
+                            )
+                        }
                     }
                 }
 
@@ -156,14 +185,41 @@ struct PMTilesPage: View {
                                 .accessibilityIdentifier("pmtiles-\(entry.rawValue)")
                         }
                     }
+                    HStack(spacing: 8) {
+                        Button(viewModel.progress == nil ? "Download" : "Downloading\u{2026}") {
+                            download()
+                        }
+                        .font(.caption)
+                        .buttonStyle(.borderedProminent)
+                        .disabled(viewModel.progress != nil || viewModel.airplane)
+                        .accessibilityIdentifier("pmtiles-download")
+                        Button(viewModel.airplane ? "\u{2708} Airplane mode ON" : "\u{2708} Airplane mode") {
+                            viewModel.airplane.toggle()
+                        }
+                        .font(.caption)
+                        .buttonStyle(.bordered)
+                        .tint(viewModel.airplane ? .accentColor : .gray)
+                        .accessibilityIdentifier("pmtiles-airplane")
+                        Button("Clear") { viewModel.clear(vector: mode == .vector) }
+                            .font(.caption)
+                            .buttonStyle(.bordered)
+                            .disabled(
+                                viewModel.progress != nil
+                                    || (mode == .vector ? viewModel.offlinePackage == nil : viewModel.rasterOffline == nil)
+                            )
+                    }
                     Text(mode.caption)
                         .font(.caption2)
                         .foregroundColor(Color(red: 0x47 / 255, green: 0x55 / 255, blue: 0x69 / 255))
+                    Text(viewModel.progress ?? viewModel.kept(vector: mode == .vector) ?? "nothing downloaded")
+                        .font(.caption2)
+                        .foregroundColor(Color(red: 0x47 / 255, green: 0x55 / 255, blue: 0x69 / 255))
+                        .accessibilityIdentifier("pmtilesOffline")
                     Text(mode == .vector ? viewModel.status : "raster")
                         .font(.caption2)
                         .foregroundColor(.secondary)
                         .accessibilityIdentifier("pmtilesStatus")
-                    if let message = mode == .vector ? viewModel.message : rasterMessage {
+                    if let message = viewModel.downloadMessage ?? (mode == .vector ? viewModel.message : rasterMessage) {
                         Text(message)
                             .font(.caption2)
                             .foregroundColor(Color(red: 0xB9 / 255, green: 0x1C / 255, blue: 0x1C / 255))
@@ -177,7 +233,7 @@ struct PMTilesPage: View {
                 .padding(.bottom, 28)
             }
         }
-        .task(id: "\(provider)-\(mode)-\(directSupport != nil)-\(preferredTileSize ?? 0)") {
+        .task(id: "\(provider)-\(mode)-\(directSupport != nil)-\(preferredTileSize ?? 0)-\(viewModel.airplane)-\(viewModel.offlinePackage?.manifest.createdAt ?? 0)") {
             await viewModel.show(
                 vector: mode == .vector,
                 support: directSupport,
@@ -198,10 +254,30 @@ struct PMTilesPage: View {
                 showProviderBasemap(currentState, visible: mode == .raster)
             }
         }
+        // `--pmtilesAutoDownload`: Download, once the map has settled on the
+        // mode's camera.
+        .task(id: "auto-\(mode)") {
+            guard ProcessInfo.processInfo.arguments.contains("--pmtilesAutoDownload"),
+                  !viewModel.airplane
+            else { return }
+            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            guard !Task.isCancelled else { return }
+            download()
+        }
         .onDisappear {
             viewModel.dispose()
             showProviderBasemap(currentState, visible: true)
         }
+    }
+
+    /// Keeps the area around the map's centre, for the archive on screen.
+    private func download() {
+        let vector = mode == .vector
+        let center = GeoPoint(
+            latitude: currentState.cameraPosition.position.latitude,
+            longitude: currentState.cameraPosition.position.longitude
+        )
+        Task { await viewModel.download(vector: vector, center: center) }
     }
 
     private var directSupport: VectorStyleSupport? {
