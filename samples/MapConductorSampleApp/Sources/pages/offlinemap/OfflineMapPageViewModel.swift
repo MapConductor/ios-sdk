@@ -130,7 +130,7 @@ final class OfflineMapPageViewModel: ObservableObject {
 
     /// The shade's outer ring: several degrees around the area, wherever it
     /// is, kept inside the map's latitude and longitude range so it never wraps.
-    private static func maskRing(_ a: GeoPoint, _ b: GeoPoint) -> [GeoPoint] {
+    static func maskRing(_ a: GeoPoint, _ b: GeoPoint) -> [GeoPoint] {
         let pad = 6.0
         let south = max(min(a.latitude, b.latitude) - pad, -85)
         let north = min(max(a.latitude, b.latitude) + pad, 85)
@@ -142,7 +142,7 @@ final class OfflineMapPageViewModel: ObservableObject {
         ]
     }
 
-    private static func rectangle(_ a: GeoPoint, _ b: GeoPoint) -> [GeoPoint] {
+    static func rectangle(_ a: GeoPoint, _ b: GeoPoint) -> [GeoPoint] {
         let south = min(a.latitude, b.latitude), north = max(a.latitude, b.latitude)
         let west = min(a.longitude, b.longitude), east = max(a.longitude, b.longitude)
         return [
