@@ -91,6 +91,11 @@ struct DemoAppScreen: View {
             ]
         ),
         SidebarSection(
+            id: "rectangle",
+            title: "Rectangle",
+            items: [SidebarItem(id: "rectangle", title: "Rectangle")]
+        ),
+        SidebarSection(
             id: "raster-layer",
             title: "Raster Layer",
             items: [SidebarItem(id: "raster-layer", title: "Raster Layer")]
@@ -218,6 +223,8 @@ struct DemoAppScreen: View {
                     HolePolygonMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "polygon-boston":
                     BostonBuildingsPage(onToggleSidebar: navigationViewModel.toggleSidebar)
+                case "rectangle":
+                    RectanglePage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "antenna-horizons":
                     AntennaHorizonsPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "polyline-boston":

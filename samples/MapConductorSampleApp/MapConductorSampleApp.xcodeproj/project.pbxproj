@@ -65,6 +65,7 @@
 		4A74FE88789A45D86D8C60F6 /* PolygonMapComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF5A5CFFEF92694444627765 /* PolygonMapComponent.swift */; };
 		4B0BA6BA90381FC6641DD555 /* HereHitTestUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFD29F27997EB2915FB99617 /* HereHitTestUITests.swift */; };
 		4BDB1626B06E2B304B965E70 /* StoreMapPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB49FEC2EA6F72C7A90061E /* StoreMapPage.swift */; };
+		4E08A5D37CA9FF9028442C30 /* RectanglePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1636CE91420ABFB557459A /* RectanglePage.swift */; };
 		4F6E927027C5A68A2545D076 /* StyledInfoBubblePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5828B2F881475BCBDAA22B88 /* StyledInfoBubblePage.swift */; };
 		4F81EC1F484EB83629097CD8 /* PolylineClickPageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 635B5B791B73E89988420538 /* PolylineClickPageViewModel.swift */; };
 		4FAA3CD1B1C81E78D5EFD48D /* CircleMapComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3413C5C263D93E79F5C6F79 /* CircleMapComponent.swift */; };
@@ -80,6 +81,7 @@
 		58EDB1BF6B43FC714812ED94 /* SpiderfyUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47EF2B7EE37AC5A382BFA399 /* SpiderfyUITests.swift */; };
 		593661D0F3B0ECCF4A484724 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 785ABC1193D3F89DAC31773A /* Assets.xcassets */; };
 		5A53C030EE4F908F7FC106C8 /* CameraRestrictionPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55FF87F1B16C72C5140C208F /* CameraRestrictionPage.swift */; };
+		5B418647AC60F70AC350F3E3 /* RectanglePageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 980107BF2562E8BE0480113E /* RectanglePageViewModel.swift */; };
 		5CD70B173904DF4D66124FFD /* StreetTreePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01356819105AD9E20DE6BD30 /* StreetTreePage.swift */; };
 		5D389D96A80C37356179AEE2 /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B3C8F4443CED133798AA355 /* DemoData.swift */; };
 		5E917641E9ED4BE2C183CB8F /* MarkerBasicMapComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 866556D6922D74C2445D5771 /* MarkerBasicMapComponent.swift */; };
@@ -356,6 +358,7 @@
 		91F0A048B1B580AC5BE76075 /* UISettingsPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UISettingsPage.swift; sourceTree = "<group>"; };
 		92C4DC23987729CFEA790AD8 /* PMTilesSamples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PMTilesSamples.swift; sourceTree = "<group>"; };
 		962986B02A3C459E104B6575 /* BostonRoadsData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BostonRoadsData.swift; sourceTree = "<group>"; };
+		980107BF2562E8BE0480113E /* RectanglePageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RectanglePageViewModel.swift; sourceTree = "<group>"; };
 		99AA0BECE6647A0364EAC3E5 /* arakawa */ = {isa = PBXFileReference; lastKnownFileType = folder; name = arakawa; path = Resources/arakawa; sourceTree = SOURCE_ROOT; };
 		9C0BDC9303996CAFA67CCB72 /* FitBoundsMapPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitBoundsMapPage.swift; sourceTree = "<group>"; };
 		9E7427FE047591D7F0FA4A2B /* ProjectedCoordinatesPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectedCoordinatesPage.swift; sourceTree = "<group>"; };
@@ -411,6 +414,7 @@
 		DD8DA9696617DF1FE2634A25 /* gbif-icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "gbif-icons"; path = "Resources/gbif-icons"; sourceTree = SOURCE_ROOT; };
 		DDCDDCC99B087D3B1329444A /* ExampleGeoJSONLayerLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleGeoJSONLayerLoader.swift; sourceTree = "<group>"; };
 		DDCE316F0873F733D073DCFB /* TokyoPostOffices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokyoPostOffices.swift; sourceTree = "<group>"; };
+		DF1636CE91420ABFB557459A /* RectanglePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RectanglePage.swift; sourceTree = "<group>"; };
 		DFA7A17FE65561B4737D7AC2 /* PostOfficePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostOfficePage.swift; sourceTree = "<group>"; };
 		E09E3098A7041DD92F4CDA5D /* FitBoundsPageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitBoundsPageViewModel.swift; sourceTree = "<group>"; };
 		E0E61E22DDA8100A97C98CD5 /* StyleUnappliedDiagnosticUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleUnappliedDiagnosticUITests.swift; sourceTree = "<group>"; };
@@ -926,11 +930,21 @@
 				3D1DA908927B688810F6A817 /* polygon */,
 				D908CC94D2BBE202CE428CC1 /* polyline */,
 				ED4CE6C39BE8B20AD43B8184 /* raster */,
+				C50F236A1408EDCB758E2EBA /* rectangle */,
 				DCBAD95D58A11D3E9A0343AC /* startup */,
 				9568943E0B75FB4BD68274C4 /* vectorstyle */,
 				CD34723A41F15CC1F6DFA271 /* vectortile */,
 			);
 			path = pages;
+			sourceTree = "<group>";
+		};
+		C50F236A1408EDCB758E2EBA /* rectangle */ = {
+			isa = PBXGroup;
+			children = (
+				DF1636CE91420ABFB557459A /* RectanglePage.swift */,
+				980107BF2562E8BE0480113E /* RectanglePageViewModel.swift */,
+			);
+			path = rectangle;
 			sourceTree = "<group>";
 		};
 		CD34723A41F15CC1F6DFA271 /* vectortile */ = {
@@ -1450,6 +1464,8 @@
 				F1984AA149912DDD52D4B8B9 /* RasterLayerMapComponent.swift in Sources */,
 				081CEE5396A315A9EF3E7A2B /* RasterLayerMapPage.swift in Sources */,
 				06EEC3A4595051957A53DE13 /* RasterLayerPageViewModel.swift in Sources */,
+				4E08A5D37CA9FF9028442C30 /* RectanglePage.swift in Sources */,
+				5B418647AC60F70AC350F3E3 /* RectanglePageViewModel.swift in Sources */,
 				70FA687400503741ACC26B5E /* RichContentBubblePage.swift in Sources */,
 				22DC626CC90E1D75F23AB881 /* SampleBasemap.swift in Sources */,
 				284B63D3105246B496337FDC /* SampleConfig.swift in Sources */,
