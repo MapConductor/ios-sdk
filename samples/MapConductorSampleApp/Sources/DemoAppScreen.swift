@@ -103,6 +103,7 @@ struct DemoAppScreen: View {
 
                 SidebarItem(id: "vector-style", title: "Style Adjustments"),
                 SidebarItem(id: "offline-map", title: "Offline Map"),
+                SidebarItem(id: "pmtiles", title: "PMTiles"),
                 SidebarItem(id: "arakawa-flood", title: "If the Arakawa Floods (PLATEAU)"),
             ]
         ),
@@ -193,6 +194,8 @@ struct DemoAppScreen: View {
                     VectorStyleMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "offline-map":
                     OfflineMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
+                case "pmtiles":
+                    PMTilesPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "heatmap":
                     HeatmapMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "geojson-basic":
