@@ -124,11 +124,9 @@ struct AntennaHorizonsPage: View {
                     Text("US cell positions (MCC 310–314)").font(.headline)
                     Text(error ?? (rows.isEmpty ? "Loading OpenCellID data…" : "\(circles.count) / \(rows.count) circles"))
                         .accessibilityIdentifier("antenna-circle-count")
-                    if let adding {
-                        // total is 0 when nothing new is added: a filter that only hides cells, or the camera moving.
-                        Text(adding.total == 0 ? "Drawing the map…" : "Adding to the map… \(adding.added) / \(adding.total)")
-                            .accessibilityIdentifier("antenna-add-progress")
-                    }
+                    // Progress shows only in the overlay over the map. A progress line here
+                    // would grow this card and shrink the map each time drawing starts, and
+                    // the resized map is drawn again: on HERE that never ends.
                     HStack { Button("US overview") { moveCamera(39, -98, 4) }; Button("Alaska") { moveCamera(64, -150, 5) } }
                     HStack(spacing: 6) {
                         ForEach(0..<4) { index in
