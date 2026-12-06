@@ -23,6 +23,8 @@ packages:
     path: ../../ios-geojson
   ios-kml:
     path: ../../ios-kml
+  ios-pmtiles:
+    path: ../../ios-pmtiles
   ios-marker-clustering:
     path: ../../ios-marker-clustering
   ios-maps-sdk:
@@ -133,6 +135,8 @@ targets:
         product: MapConductorGeoJSON
       - package: ios-kml
         product: MapConductorKML
+      - package: ios-pmtiles
+        product: MapConductorPMTiles
       - package: ios-for-here
         product: MapConductorForHERE
       - package: ios-marker-clustering
