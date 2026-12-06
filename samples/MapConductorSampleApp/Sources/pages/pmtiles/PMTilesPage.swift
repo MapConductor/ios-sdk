@@ -23,13 +23,16 @@ import SwiftUI
  through `PMTilesRasterLayer`. Both read only the ranges of the archive that
  the visible tiles need. android-sdk's `PMTilesPage` is the same page.
 
- "Download" keeps the area around the centre of the map on the device: for
- the vector archive an offline package (tiles, glyphs), for the raster one a
- small PMTiles archive cut out of the remote one. With "Airplane mode" on,
- only what was downloaded is drawn.
+ "Select area…" puts two draggable markers on the map, as the offline page
+ does: they are the south-west and north-east corners of the area to keep,
+ and the rest of the map is shaded. "Download" then keeps that area on the
+ device: for the vector archive an offline package (tiles, glyphs), for the
+ raster one a small PMTiles archive cut out of the remote one. With
+ "Airplane mode" on, only what was downloaded is drawn.
 
  For runs without a finger: `--pmtilesAirplane` starts in airplane mode, and
- `--pmtilesAutoDownload` presses Download once the map has settled, and
+ `--pmtilesAutoDownload` selects the area around the centre and presses
+ Download once the map has settled, and
  `--pmtilesCenter <lat>,<lon>[,<zoom>]` starts somewhere else.
  */
 struct PMTilesPage: View {
@@ -173,6 +176,11 @@ struct PMTilesPage: View {
                             )
                         }
                     }
+                    if viewModel.selecting {
+                        Polygon(state: viewModel.mask)
+                        Marker(state: viewModel.swMarker)
+                        Marker(state: viewModel.neMarker)
+                    }
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
@@ -186,32 +194,32 @@ struct PMTilesPage: View {
                         }
                     }
                     HStack(spacing: 8) {
-                        Button(viewModel.progress == nil ? "Download" : "Downloading\u{2026}") {
-                            download()
-                        }
-                        .font(.caption)
-                        .buttonStyle(.borderedProminent)
-                        .disabled(viewModel.progress != nil || viewModel.airplane)
-                        .accessibilityIdentifier("pmtiles-download")
-                        Button(viewModel.airplane ? "\u{2708} Airplane mode ON" : "\u{2708} Airplane mode") {
-                            viewModel.airplane.toggle()
-                        }
-                        .font(.caption)
-                        .buttonStyle(.bordered)
-                        .tint(viewModel.airplane ? .accentColor : .gray)
-                        .accessibilityIdentifier("pmtiles-airplane")
-                        Button("Clear") { viewModel.clear(vector: mode == .vector) }
+                        if viewModel.selecting {
+                            Button(viewModel.progress == nil ? "Download" : "Downloading\u{2026}") {
+                                download()
+                            }
                             .font(.caption)
-                            .buttonStyle(.bordered)
-                            .disabled(
-                                viewModel.progress != nil
-                                    || (mode == .vector ? viewModel.offlinePackage == nil : viewModel.rasterOffline == nil)
-                            )
+                            .buttonStyle(.borderedProminent)
+                            .disabled(viewModel.progress != nil || viewModel.airplane)
+                            .accessibilityIdentifier("pmtiles-download")
+                            Button("Cancel") { viewModel.cancelSelection() }
+                                .font(.caption)
+                                .buttonStyle(.bordered)
+                                .disabled(viewModel.progress != nil)
+                                .accessibilityIdentifier("pmtiles-cancel")
+                        } else {
+                            idleButtons
+                        }
                     }
                     Text(mode.caption)
                         .font(.caption2)
                         .foregroundColor(Color(red: 0x47 / 255, green: 0x55 / 255, blue: 0x69 / 255))
-                    Text(viewModel.progress ?? viewModel.kept(vector: mode == .vector) ?? "nothing downloaded")
+                    Text(
+                        viewModel.progress
+                            ?? (viewModel.selecting ? "drag SW/NE to choose the area, then Download" : nil)
+                            ?? viewModel.kept(vector: mode == .vector)
+                            ?? "nothing downloaded: Select area\u{2026}, then Download"
+                    )
                         .font(.caption2)
                         .foregroundColor(Color(red: 0x47 / 255, green: 0x55 / 255, blue: 0x69 / 255))
                         .accessibilityIdentifier("pmtilesOffline")
@@ -244,6 +252,7 @@ struct PMTilesPage: View {
         // switching to it.
         .task(id: "\(provider)-\(mode)") {
             rasterMessage = nil
+            viewModel.cancelSelection()
             currentState.moveCameraTo(cameraPosition: mode.camera, durationMillis: 0)
             // The Florence archive is a whole basemap, so the map's own is put
             // away for it -- on the maps that draw a style themselves the
@@ -262,6 +271,7 @@ struct PMTilesPage: View {
             else { return }
             try? await Task.sleep(nanoseconds: 4_000_000_000)
             guard !Task.isCancelled else { return }
+            beginSelection()
             download()
         }
         .onDisappear {
@@ -270,14 +280,43 @@ struct PMTilesPage: View {
         }
     }
 
-    /// Keeps the area around the map's centre, for the archive on screen.
+    /// Select area, Airplane mode and Clear: the buttons outside download mode.
+    @ViewBuilder private var idleButtons: some View {
+        Button("Select area\u{2026}") { beginSelection() }
+            .font(.caption)
+            .buttonStyle(.borderedProminent)
+            .disabled(viewModel.progress != nil || viewModel.airplane)
+            .accessibilityIdentifier("pmtiles-select")
+        Button(viewModel.airplane ? "\u{2708} Airplane mode ON" : "\u{2708} Airplane mode") {
+            viewModel.airplane.toggle()
+        }
+        .font(.caption)
+        .buttonStyle(.bordered)
+        .tint(viewModel.airplane ? .accentColor : .gray)
+        .accessibilityIdentifier("pmtiles-airplane")
+        Button("Clear") { viewModel.clear(vector: mode == .vector) }
+            .font(.caption)
+            .buttonStyle(.bordered)
+            .disabled(
+                viewModel.progress != nil
+                    || (mode == .vector ? viewModel.offlinePackage == nil : viewModel.rasterOffline == nil)
+            )
+            .accessibilityIdentifier("pmtiles-clear")
+    }
+
+    /// Shows the area's corners around the middle of the map as it is now.
+    private func beginSelection() {
+        let camera = currentState.cameraPosition
+        viewModel.beginSelection(
+            center: GeoPoint(latitude: camera.position.latitude, longitude: camera.position.longitude),
+            zoom: camera.zoom
+        )
+    }
+
+    /// Keeps the chosen area, for the archive on screen.
     private func download() {
         let vector = mode == .vector
-        let center = GeoPoint(
-            latitude: currentState.cameraPosition.position.latitude,
-            longitude: currentState.cameraPosition.position.longitude
-        )
-        Task { await viewModel.download(vector: vector, center: center) }
+        Task { await viewModel.download(vector: vector) }
     }
 
     private var directSupport: VectorStyleSupport? {

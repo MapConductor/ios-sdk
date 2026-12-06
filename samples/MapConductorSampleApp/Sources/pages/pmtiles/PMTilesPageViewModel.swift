@@ -3,6 +3,7 @@ import MapConductorCore
 import MapConductorPMTiles
 import MapConductorVectorStyle
 import MapConductorVectorTile
+import UIKit
 
 /**
  Puts the Florence archive on the map: handed to a map that draws a style
@@ -13,9 +14,11 @@ import MapConductorVectorTile
  is no layer component between the two, so the page makes it, as the vector
  tile page does.
 
- It also keeps the area around the map's centre on the device -- an offline
- package for the vector archive, a small archive cut out of the remote one
- for the imagery -- and, in airplane mode, draws only what was kept.
+ It also keeps an area on the device -- an offline package for the vector
+ archive, a small archive cut out of the remote one for the imagery -- and,
+ in airplane mode, draws only what was kept. The area is chosen as on the
+ offline page: two draggable markers mark its south-west and north-east
+ corners, and the rest of the map is shaded.
  */
 @MainActor
 final class PMTilesPageViewModel: ObservableObject {
@@ -33,6 +36,14 @@ final class PMTilesPageViewModel: ObservableObject {
     @Published private(set) var progress: String?
     @Published var downloadMessage: String?
 
+    /// The area to download: shown only while it is being chosen.
+    @Published private(set) var selecting = false
+    @Published private(set) var southWest = GeoPoint(latitude: 43.7550, longitude: 11.2350)
+    @Published private(set) var northEast = GeoPoint(latitude: 43.7840, longitude: 11.2770)
+    let mask: PolygonState
+    let swMarker: MarkerState
+    let neMarker: MarkerState
+
     private let storage: URL = FileManager.default
         .urls(for: .applicationSupportDirectory, in: .userDomainMask)
         .first!
@@ -40,8 +51,62 @@ final class PMTilesPageViewModel: ObservableObject {
     private var rasterFile: URL { storage.appendingPathComponent("pmtiles-offline-whitney.pmtiles") }
 
     init() {
+        let sw = GeoPoint(latitude: 43.7550, longitude: 11.2350)
+        let ne = GeoPoint(latitude: 43.7840, longitude: 11.2770)
+        mask = PolygonState(
+            points: OfflineMapPageViewModel.maskRing(sw, ne),
+            holes: [OfflineMapPageViewModel.rectangle(sw, ne)],
+            id: "pmtiles-mask",
+            strokeColor: .clear,
+            strokeWidth: 0,
+            fillColor: UIColor.black.withAlphaComponent(0.5),
+            zIndex: 10_000
+        )
+        swMarker = Self.corner("pmtiles-sw", "SW", UIColor(red: 0.11, green: 0.31, blue: 0.85, alpha: 1), sw)
+        neMarker = Self.corner("pmtiles-ne", "NE", UIColor(red: 0.73, green: 0.11, blue: 0.11, alpha: 1), ne)
         offlinePackage = OfflinePackage.open(packageDirectory)
         rasterOffline = FileManager.default.fileExists(atPath: rasterFile.path) ? rasterFile : nil
+        for marker in [swMarker, neMarker] {
+            marker.onDrag = { [weak self] in self?.cornerMoved($0) }
+            marker.onDragEnd = { [weak self] in self?.cornerMoved($0) }
+        }
+    }
+
+    /// A draggable corner of the area to download.
+    private static func corner(_ id: String, _ label: String, _ color: UIColor, _ position: GeoPoint) -> MarkerState {
+        MarkerState(
+            position: position,
+            id: id,
+            icon: DefaultMarkerIcon(fillColor: color, strokeColor: .white, label: label, labelTextColor: .white),
+            clickable: false,
+            draggable: true
+        )
+    }
+
+    /// Shows the corners around `center`, about half the screen apart at `zoom`.
+    func beginSelection(center: GeoPoint, zoom: Double) {
+        let scale = pow(2.0, 13.0 - zoom)
+        southWest = GeoPoint(latitude: center.latitude - 0.0155 * scale, longitude: center.longitude - 0.0225 * scale)
+        northEast = GeoPoint(latitude: center.latitude + 0.0155 * scale, longitude: center.longitude + 0.0225 * scale)
+        swMarker.position = southWest
+        neMarker.position = northEast
+        reshade()
+        selecting = true
+    }
+
+    func cancelSelection() {
+        selecting = false
+    }
+
+    private func cornerMoved(_ dragged: MarkerState) {
+        let point = GeoPoint(latitude: dragged.position.latitude, longitude: dragged.position.longitude)
+        if dragged.id == "pmtiles-sw" { southWest = point } else { northEast = point }
+        reshade()
+    }
+
+    private func reshade() {
+        mask.points = OfflineMapPageViewModel.maskRing(southWest, northEast)
+        mask.holes = [OfflineMapPageViewModel.rectangle(southWest, northEast)]
     }
 
     /// The imagery to show: the cut-out archive when there is one; offline
@@ -61,10 +126,13 @@ final class PMTilesPageViewModel: ObservableObject {
         return "on device: \(size.int64Value / 1024) KB"
     }
 
-    /// Keeps the area around `center`, for the archive on screen.
-    func download(vector: Bool, center: GeoPoint) async {
+    /// Keeps the chosen area of the archive on screen.
+    func download(vector: Bool) async {
         guard progress == nil else { return }
-        let half = 0.02
+        let south = min(southWest.latitude, northEast.latitude)
+        let north = max(southWest.latitude, northEast.latitude)
+        let west = min(southWest.longitude, northEast.longitude)
+        let east = max(southWest.longitude, northEast.longitude)
         progress = "starting"
         downloadMessage = nil
         do {
@@ -73,12 +141,7 @@ final class PMTilesPageViewModel: ObservableObject {
                 let directory = packageDirectory
                 offlinePackage = try await OfflinePackageDownloader.download(
                     styleJSON: PMTilesSamples.vectorStyle,
-                    bounds: OfflinePackage.Bounds(
-                        south: center.latitude - half,
-                        west: center.longitude - half,
-                        north: center.latitude + half,
-                        east: center.longitude + half
-                    ),
+                    bounds: OfflinePackage.Bounds(south: south, west: west, north: north, east: east),
                     minZoom: 0,
                     maxZoom: 15,
                     directory: directory,
@@ -93,12 +156,7 @@ final class PMTilesPageViewModel: ObservableObject {
                 let output = rasterFile
                 try await PMTilesExtract.extract(
                     source: PMTilesSamples.rasterURL,
-                    area: PMTilesWriter.Bounds(
-                        west: center.longitude - half,
-                        south: center.latitude - half,
-                        east: center.longitude + half,
-                        north: center.latitude + half
-                    ),
+                    area: PMTilesWriter.Bounds(west: west, south: south, east: east, north: north),
                     minZoom: 8,
                     maxZoom: 15,
                     output: output,
@@ -110,6 +168,7 @@ final class PMTilesPageViewModel: ObservableObject {
                 )
                 rasterOffline = output
             }
+            selecting = false
         } catch {
             downloadMessage = "download failed: \(error)"
         }
