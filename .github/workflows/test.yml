@@ -1,6 +1,6 @@
 name: Test
 
-# ios-sdk-core のユニットテスト。
+# ios-sdk-core のユニットテストと、雛形ドライバー（ios-for-template）の適合テスト。
 #
 # これまで CI は api-surface.yml（公開 API の凍結）と deploy 系だけで、
 # **テストを走らせるワークフローが無かった。** 凍結ゲートが見るのは型の形だけ
@@ -28,9 +28,11 @@ on:
     types: [opened, reopened, synchronize, ready_for_review]
     branches:
       - main
+      - develop
   push:
     branches:
       - main
+      - develop
   workflow_dispatch:
 
 concurrency:
@@ -40,7 +42,8 @@ concurrency:
 jobs:
   unit-test:
     if: github.event.pull_request.draft == false
-    runs-on: macos-15
+    # Xcode 27 は macos-* ラベルには無く、専用のイメージ（macOS 27）にある。
+    runs-on: xcode-27
     name: ios-sdk-core tests
 
     steps:
@@ -88,10 +91,31 @@ jobs:
             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
             -resultBundlePath TestResults.xcresult
 
+      # 雛形ドライバーの適合テスト。ios-for-template は ../ios-sdk-core があれば
+      # そちらを使う（Package.swift の usingLocalCore）ので、ここでは**親が指している
+      # コア**に対して回る。
+      #
+      # 適合テストが捕まえるのは「overlay の登録漏れ」のような、ビルドも API
+      # チェックも既存のテストも素通りして、黙って何も描かれなくなる壊れ方。
+      # コアの変更で雛形が壊れたら、外部のドライバー作者も同じ壊れ方をする。
+      # ios-for-template 自身の CI はビルドだけで、しかも公開済みのコアに対して
+      # 組むので、コア側の変更はここでしか捕まらない。
+      - name: Template driver conformance
+        if: success() || failure()
+        working-directory: ios-for-template
+        run: |
+          set -euo pipefail
+          xcodebuild test \
+            -scheme mapconductor-for-template \
+            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
+            -resultBundlePath TemplateResults.xcresult
+
       - name: Upload result bundle
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: xcresult
-          path: ios-sdk-core/TestResults.xcresult
+          path: |
+            ios-sdk-core/TestResults.xcresult
+            ios-for-template/TemplateResults.xcresult
           retention-days: 7

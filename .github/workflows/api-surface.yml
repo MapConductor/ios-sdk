@@ -23,6 +23,7 @@ on:
     types: [opened, reopened, synchronize, ready_for_review]
     branches:
       - main
+      - develop
   workflow_dispatch:
     inputs:
       modules:
@@ -37,7 +38,8 @@ concurrency:
 jobs:
   api-surface:
     if: github.event.pull_request.draft == false
-    runs-on: macos-15
+    # Xcode 27 は macos-* ラベルには無く、専用のイメージ（macOS 27）にある。
+    runs-on: xcode-27
     name: Check public API surface
 
     steps:
@@ -46,6 +48,24 @@ jobs:
         with:
           submodules: recursive
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      # ベースラインは Swift コンパイラの出力をそのまま記録しているので、
+      # 違う Xcode を引くと API を変えていなくても数千行の差分が出る。
+      # 3,000 行の diff ではなく、ここで「ツールチェインが違う」と言って落とす。
+      - name: Pin Xcode
+        run: |
+          set -euo pipefail
+          source ios-sdk-core/api/TOOLCHAIN
+          app="/Applications/Xcode_${XCODE_VERSION}.app"
+          if [ ! -d "$app" ]; then
+            echo "Xcode ${XCODE_VERSION} がこのランナーにありません。利用可能:" >&2
+            ls -d /Applications/Xcode*.app >&2
+            echo "ランナーのイメージを合わせるか、その Xcode で dump し直して" >&2
+            echo "ios-sdk-core/api/TOOLCHAIN を更新してください。" >&2
+            exit 1
+          fi
+          sudo xcode-select -s "$app"
+          xcodebuild -version
 
       - name: Check
         env:

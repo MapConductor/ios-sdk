@@ -61,3 +61,9 @@
 [submodule "ios-icons-weather"]
 	path = ios-icons-weather
 	url = git@github.com:MapConductor/ios-icons-weather.git
+[submodule "ios-vectortile"]
+	path = ios-vectortile
+	url = git@github.com:MapConductor/ios-vectortile.git
+[submodule "ios-pmtiles"]
+	path = ios-pmtiles
+	url = git@github.com:MapConductor/ios-pmtiles.git

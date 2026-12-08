@@ -91,6 +91,11 @@ struct DemoAppScreen: View {
             ]
         ),
         SidebarSection(
+            id: "rectangle",
+            title: "Rectangle",
+            items: [SidebarItem(id: "rectangle", title: "Rectangle")]
+        ),
+        SidebarSection(
             id: "raster-layer",
             title: "Raster Layer",
             items: [SidebarItem(id: "raster-layer", title: "Raster Layer")]
@@ -103,6 +108,8 @@ struct DemoAppScreen: View {
 
                 SidebarItem(id: "vector-style", title: "Style Adjustments"),
                 SidebarItem(id: "offline-map", title: "Offline Map"),
+                SidebarItem(id: "pmtiles", title: "PMTiles"),
+                SidebarItem(id: "arakawa-flood", title: "If the Arakawa Floods (PLATEAU)"),
             ]
         ),
         SidebarSection(
@@ -122,6 +129,11 @@ struct DemoAppScreen: View {
             id: "kml",
             title: "KML",
             items: [SidebarItem(id: "kml-layer", title: "KML Layer")]
+        ),
+        SidebarSection(
+            id: "cloud",
+            title: "Cloud",
+            items: [SidebarItem(id: "gbif-japan", title: "Biodiversity in Japan (GBIF)")]
         )
     ]
 
@@ -187,12 +199,18 @@ struct DemoAppScreen: View {
                     VectorStyleMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "offline-map":
                     OfflineMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
+                case "pmtiles":
+                    PMTilesPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "heatmap":
                     HeatmapMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "geojson-basic":
                     BasicGeoJSONMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "geojson-layer":
                     GeoJSONLayerMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
+                case "arakawa-flood":
+                    ArakawaFloodPage(onToggleSidebar: navigationViewModel.toggleSidebar)
+                case "gbif-japan":
+                    GbifBiodiversityPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "kml-layer":
                     KMLLayerMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "polygon-basic":
@@ -205,6 +223,8 @@ struct DemoAppScreen: View {
                     HolePolygonMapPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "polygon-boston":
                     BostonBuildingsPage(onToggleSidebar: navigationViewModel.toggleSidebar)
+                case "rectangle":
+                    RectanglePage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "antenna-horizons":
                     AntennaHorizonsPage(onToggleSidebar: navigationViewModel.toggleSidebar)
                 case "polyline-boston":

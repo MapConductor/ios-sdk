@@ -23,6 +23,8 @@ packages:
     path: ../../ios-geojson
   ios-kml:
     path: ../../ios-kml
+  ios-pmtiles:
+    path: ../../ios-pmtiles
   ios-marker-clustering:
     path: ../../ios-marker-clustering
   ios-maps-sdk:
@@ -45,6 +47,9 @@ packages:
   ZIPFoundation:
     url: https://github.com/weichsel/ZIPFoundation
     version: 0.9.19
+  firebase-ios-sdk:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 12.0.0
 
 targets:
   MapConductorSampleApp:
@@ -58,8 +63,16 @@ targets:
       - path: Resources/antennas
         type: folder
         buildPhase: resources
-    resources:
-      - Resources/Assets.xcassets
+      - path: Resources/arakawa
+        type: folder
+        buildPhase: resources
+      - path: Resources/gbif-icons
+        type: folder
+        buildPhase: resources
+      # The carrier icons of the antenna page. (A target-level `resources:` key is
+      # not an XcodeGen option and was silently ignored, so they never shipped.)
+      - path: Resources/Assets.xcassets
+        buildPhase: resources
     postBuildScripts:
       - name: Copy Sample PNG Resources
         script: |
@@ -122,6 +135,8 @@ targets:
         product: MapConductorGeoJSON
       - package: ios-kml
         product: MapConductorKML
+      - package: ios-pmtiles
+        product: MapConductorPMTiles
       - package: ios-for-here
         product: MapConductorForHERE
       - package: ios-marker-clustering
@@ -130,6 +145,8 @@ targets:
         product: GoogleMaps
       - package: ZIPFoundation
         product: ZIPFoundation
+      - package: firebase-ios-sdk
+        product: FirebaseAppCheck
 
   MapConductorSampleAppUITests:
     type: bundle.ui-testing
