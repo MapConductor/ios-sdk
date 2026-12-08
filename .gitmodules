@@ -67,3 +67,6 @@
 [submodule "ios-pmtiles"]
 	path = ios-pmtiles
 	url = git@github.com:MapConductor/ios-pmtiles.git
+[submodule "ios-vectorstyle"]
+	path = ios-vectorstyle
+	url = git@github.com:MapConductor/ios-vectorstyle.git
