@@ -81,10 +81,13 @@ struct RasterHeaderPage: View {
                 longdoState: longdoState,
                 openMobileMapsState: openMobileMapsState,
                 mapplsState: mapplsState,
-                sdkInitialize: SampleMapView.initializeAllSDKs
+                sdkInitialize: SampleMapView.initializeAllSDKs,
+                mapStyle: probe.mountStyle
             ) {
                 var content = MapViewContent()
-                content.rasterLayers = [RasterLayer(state: probe.rasterLayerState)]
+                if probe.mountStyle == nil {
+                    content.rasterLayers = [RasterLayer(state: probe.rasterLayerState)]
+                }
                 return content
             }
 
@@ -113,6 +116,10 @@ final class RasterHeaderProbe: ObservableObject {
     private let server = HeaderRecordingTileServer.start()
     let rasterLayerState: RasterLayerState
 
+    /// `MAPCONDUCTOR_SAMPLE_RASTER_MOUNT=1` のときだけ立つ。`RasterLayer` でなく
+    /// `mountRasterLayer` 側の道（`upsert`）でラスターを載せる。
+    let mountStyle: MapViewStyle?
+
     init() {
         rasterLayerState = RasterLayerState(
             source: .urlTemplate(template: server.urlTemplate(), tileSize: 256),
@@ -123,6 +130,8 @@ final class RasterHeaderProbe: ObservableObject {
             extraHeaders: [RasterHeaderPage.expectedHeaderName: RasterHeaderPage.expectedHeaderValue],
             id: "raster_header_probe"
         )
+        let mount = ProcessInfo.processInfo.environment["MAPCONDUCTOR_SAMPLE_RASTER_MOUNT"] == "1"
+        mountStyle = mount ? MountedRasterStyle(state: rasterLayerState) : nil
     }
 
     func refresh() {
@@ -133,5 +142,18 @@ final class RasterHeaderProbe: ObservableObject {
 
     deinit {
         server.stop()
+    }
+}
+
+/// ラスターを `MapStyleHost.upsertRaster`（= `upsert`）で載せるだけのスタイル。
+private struct MountedRasterStyle: MapViewStyle {
+    let state: RasterLayerState
+
+    var key: String { "raster-header-probe-mount" }
+
+    func install(host: MapStyleHost) -> MapStyleInstallation {
+        host.upsertRaster(state)
+        let id = state.id
+        return MapStyleInstallation(dispose: { host.removeRaster(id: id) })
     }
 }
