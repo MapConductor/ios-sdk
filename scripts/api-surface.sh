@@ -66,6 +66,7 @@ MODULES=(
   "ios-heatmap:MapConductorHeatmap"
   "ios-kml:MapConductorKML"
   "ios-pmtiles:MapConductorPMTiles"
+  "ios-geopackage:MapConductorGeoPackage"
   "ios-icons:MapConductorIcons"
   "ios-marker-clustering:MapConductorMarkerClustering"
   # The vector tile pair. Both were outside the gate until now, which is why

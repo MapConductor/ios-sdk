@@ -25,6 +25,8 @@ packages:
     path: ../../ios-kml
   ios-pmtiles:
     path: ../../ios-pmtiles
+  ios-geopackage:
+    path: ../../ios-geopackage
   ios-marker-clustering:
     path: ../../ios-marker-clustering
   ios-maps-sdk:
@@ -67,6 +69,9 @@ targets:
         type: folder
         buildPhase: resources
       - path: Resources/gbif-icons
+        type: folder
+        buildPhase: resources
+      - path: Resources/geopackage
         type: folder
         buildPhase: resources
       # The carrier icons of the antenna page. (A target-level `resources:` key is
@@ -137,6 +142,8 @@ targets:
         product: MapConductorKML
       - package: ios-pmtiles
         product: MapConductorPMTiles
+      - package: ios-geopackage
+        product: MapConductorGeoPackage
       - package: ios-for-here
         product: MapConductorForHERE
       - package: ios-marker-clustering
