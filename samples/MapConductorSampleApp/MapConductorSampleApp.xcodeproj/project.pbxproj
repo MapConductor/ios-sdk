@@ -22,13 +22,13 @@
 		10A64B4BB89CD39C0F820245 /* MarkerTileBenchmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AEC15FFD58F168AA19B3B25 /* MarkerTileBenchmark.swift */; };
 		10E5AF39816AAE3BD1C04F18 /* GroundImageMapComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 235E67A1859B3CA8F12D37E8 /* GroundImageMapComponent.swift */; };
 		129EBE1EB46F88C4E4715E1A /* PostOfficeMapComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C36C321C43614D74792FE49 /* PostOfficeMapComponent.swift */; };
-		158F95846F0B82C7D6338BC7 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = CC49320174E28DBBB2DA3E3B /* ZIPFoundation */; };
+		158F95846F0B82C7D6338BC7 /* GoogleMaps in Frameworks */ = {isa = PBXBuildFile; productRef = F67792B83660D03AE335EDCD /* GoogleMaps */; };
 		15BFFF5AEE90E30A1648BF9B /* MapConductorForTomTom in Frameworks */ = {isa = PBXBuildFile; productRef = 7D730C3AFB56BCACB70D7B43 /* MapConductorForTomTom */; };
 		160BBEA6544A8009081888EA /* BostonRoadsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 962986B02A3C459E104B6575 /* BostonRoadsData.swift */; };
 		17309AC5A47C71C08F82311D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 313B53E1BB15ED36A24D884A /* ContentView.swift */; };
 		17B5F2B2856E7710BC987153 /* UISettingsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D764AEA50006E42D46EF8E42 /* UISettingsUITests.swift */; };
 		18183758DF7D84609BBC70E5 /* StoreMapComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B129F8127A4F68D7014EF037 /* StoreMapComponent.swift */; };
-		1AAF7237622937ACB3D6450A /* MapConductorMarkerClustering in Frameworks */ = {isa = PBXBuildFile; productRef = 22BC8FB0708860F782AD73DF /* MapConductorMarkerClustering */; };
+		1AAF7237622937ACB3D6450A /* MapConductorForHERE in Frameworks */ = {isa = PBXBuildFile; productRef = C8D5A9C0CCED6456B3D81D24 /* MapConductorForHERE */; };
 		1AB418776A864E3F7EA42470 /* GroundImageResources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 029F54738EC2590081CA44A8 /* GroundImageResources.swift */; };
 		1CCFE78593E37D9B36FE8897 /* PMTilesSamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C4DC23987729CFEA790AD8 /* PMTilesSamples.swift */; };
 		1CD967223946F0B7B698BCC4 /* ProjectedCoordinatesPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E7427FE047591D7F0FA4A2B /* ProjectedCoordinatesPage.swift */; };
@@ -37,6 +37,7 @@
 		21D31B765327548FE097F067 /* VectorStyleMapPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC1FF81A849A6B5ECA35825A /* VectorStyleMapPage.swift */; };
 		21DEE995EF7CDCC705716720 /* MapConductorForLongdo in Frameworks */ = {isa = PBXBuildFile; productRef = 035F4F1283704F98E8E7C663 /* MapConductorForLongdo */; };
 		221F14F85019FD4F1742B53A /* PolylineGeodesicPageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D663A887D0AFCDCAF6E4EB7 /* PolylineGeodesicPageViewModel.swift */; };
+		22640511EAD06916046A63E8 /* GeoPackagePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 413DA5A2B20403DB9EB81B89 /* GeoPackagePage.swift */; };
 		22DC626CC90E1D75F23AB881 /* SampleBasemap.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAFA15DD2DD5B193E20AABF0 /* SampleBasemap.swift */; };
 		233D05E738315CFB24F9C7D0 /* BostonDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BC5E316B55D8AD4C7029555 /* BostonDataTests.swift */; };
 		239206A33F5255AFF2ED073D /* MapDesignMapPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 536A6FD93067C70FAF6FC8CE /* MapDesignMapPage.swift */; };
@@ -47,11 +48,12 @@
 		2B5770AF7FE2A6CE91E433D4 /* OpenMobileMapsDeviceSweepUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78FB7B1699E13C53108BF653 /* OpenMobileMapsDeviceSweepUITests.swift */; };
 		2C31107D1F3D76A5987BC55E /* FlyToMapComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E7322320F385235CECACA81 /* FlyToMapComponent.swift */; };
 		2C7862C471674A8D4090E4C5 /* gbif-icons in Resources */ = {isa = PBXBuildFile; fileRef = DD8DA9696617DF1FE2634A25 /* gbif-icons */; };
+		2E81C05C7414F0A1F77187ED /* geopackage in Resources */ = {isa = PBXBuildFile; fileRef = A26652318D715C60B9D97452 /* geopackage */; };
 		32CC3376ECDC8BE23CBE1B46 /* ExampleGeoJSONLayerLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCDDCC99B087D3B1329444A /* ExampleGeoJSONLayerLoader.swift */; };
 		346966A6732A7E80DF7BD137 /* PolygonGeodesicPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A543622B3A557165F7C8E10 /* PolygonGeodesicPage.swift */; };
 		346F4B10462A8BB74AA696FF /* VectorTileStyleLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5292E6BFF99F6DD91FEBFA8 /* VectorTileStyleLoader.swift */; };
 		3494CEED6AE66BCBD33AC145 /* HeatmapPageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B454F900084472843036F8CF /* HeatmapPageViewModel.swift */; };
-		34FB7D29521BEE34749D62EF /* MapConductorForHERE in Frameworks */ = {isa = PBXBuildFile; productRef = C8D5A9C0CCED6456B3D81D24 /* MapConductorForHERE */; };
+		34FB7D29521BEE34749D62EF /* MapConductorGeoPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 923A71A65AC71F180827903A /* MapConductorGeoPackage */; };
 		385A04B7F95CE23B5F6D9043 /* MapConductorForMapLibre in Frameworks */ = {isa = PBXBuildFile; productRef = DE9E4D481C91003D86901307 /* MapConductorForMapLibre */; };
 		393D3040E362D5FAEC3A6DA9 /* HeatmapMapPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2601B9681BC7350C9B999E5 /* HeatmapMapPage.swift */; };
 		39BD7B6F805E581E3ECD665D /* ProviderSwitchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7C711748AE5022E33B5DCC9 /* ProviderSwitchUITests.swift */; };
@@ -109,6 +111,7 @@
 		75B989F4A6C7BC3F59FE580B /* OpenMobileMapsProjectionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FE393B5A6AB91D05DD2DF77 /* OpenMobileMapsProjectionUITests.swift */; };
 		75E5E203DE78500F4702558A /* FrameGapProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BBC2F86CA38C49BDBE5331 /* FrameGapProbe.swift */; };
 		768036852114CA499289CB4D /* MapDesignPageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39DC859AB185EB39E357FBB2 /* MapDesignPageViewModel.swift */; };
+		779C349E555BC912A0EC80E7 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = 4851812E9842A2A19B2DDBFC /* FirebaseAppCheck */; };
 		77D622AF5E9B3C7036591F63 /* SelectedProviderCarryOverUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B536F77432B5C2C631B09DD1 /* SelectedProviderCarryOverUITests.swift */; };
 		78099986D8558396904424B8 /* PostOfficeClusterMapPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9636CBE9C7019A27A04C147 /* PostOfficeClusterMapPage.swift */; };
 		794BB5070971B2EB50A47273 /* NegativeTiltUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 370DD0AE8450C20221B1E3E6 /* NegativeTiltUITests.swift */; };
@@ -116,7 +119,7 @@
 		7AE25EB485CF3E07C6855302 /* HereHitTestPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32B1FF3E2CC528F12B3F4EAD /* HereHitTestPage.swift */; };
 		7B21D76122110C43BD9D414F /* RasterHeaderUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D788830F4469D4610C71A869 /* RasterHeaderUITests.swift */; };
 		7B4A96DC9AA09B83027BF6D2 /* StreetTreeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 547FD0EEDF06C0B7D0B3D8FD /* StreetTreeViewModel.swift */; };
-		7B5E37F4FDDA25ACC65BF388 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = 4851812E9842A2A19B2DDBFC /* FirebaseAppCheck */; };
+		7B5E37F4FDDA25ACC65BF388 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = CC49320174E28DBBB2DA3E3B /* ZIPFoundation */; };
 		7F051E3CC34D18CFF6850A62 /* InfoBubbleProbeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B318C64E7510720E289F4EF2 /* InfoBubbleProbeUITests.swift */; };
 		80B07A0F69F2D0F3F51F550A /* VectorTileCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BDAB81BBFAF629E76FDA3DB /* VectorTileCategory.swift */; };
 		82F246CF9D7DABFECC0BAB49 /* MultipleBubblesPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D48D5B0D7E2125723C3A9DE /* MultipleBubblesPage.swift */; };
@@ -135,7 +138,7 @@
 		8FB9E5BE76F30E432DCC8174 /* InfoBubbleCustomUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE6402C500A3CC965F4FEF9 /* InfoBubbleCustomUITests.swift */; };
 		92673AD475A21F806C32F989 /* MarkerTileSeamShot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9052AE94917335BDD3624EA3 /* MarkerTileSeamShot.swift */; };
 		948B3A70D0A308E670A25BFE /* CloudDemosShotUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 210C63121CDD4B9FBE502894 /* CloudDemosShotUITests.swift */; };
-		95BD2DCFD63A2F3BE74E16A4 /* GoogleMaps in Frameworks */ = {isa = PBXBuildFile; productRef = F67792B83660D03AE335EDCD /* GoogleMaps */; };
+		95BD2DCFD63A2F3BE74E16A4 /* MapConductorMarkerClustering in Frameworks */ = {isa = PBXBuildFile; productRef = 22BC8FB0708860F782AD73DF /* MapConductorMarkerClustering */; };
 		96064F3E412831638D577BC9 /* VectorTileLayerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60EBBC8E9991A85DF7B849B5 /* VectorTileLayerUITests.swift */; };
 		973E88576456DA1C7FF2B8AF /* FitBoundsPageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E09E3098A7041DD92F4CDA5D /* FitBoundsPageViewModel.swift */; };
 		99A896846C57C842F1B2EE81 /* StreetTreePinchProbeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1AA1ADBD0DE76D9935760B6 /* StreetTreePinchProbeUITests.swift */; };
@@ -151,6 +154,7 @@
 		A9C8A1EB33F4415715662530 /* MarkerGpuDrawProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA484B46FE88ED8E4C6AD9D /* MarkerGpuDrawProbe.swift */; };
 		AA4893EDEE9ED83024F91791 /* PostOfficeClusterPageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2AB39A80E3A5C65B944467 /* PostOfficeClusterPageViewModel.swift */; };
 		AB3A278E630050C0B69D29C9 /* MapConductorHeatmap in Frameworks */ = {isa = PBXBuildFile; productRef = DF824C7DFDFC731E797795D6 /* MapConductorHeatmap */; };
+		ABCCDC2A411C31CE8D44F495 /* GeoPackageFeaturesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57FBBB643643FBFEAA20954B /* GeoPackageFeaturesModel.swift */; };
 		ADE363FE4E267A419E092090 /* OfflineMapPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49DFB98F45A3801887797002 /* OfflineMapPage.swift */; };
 		B010C23C9F28D88F616EACBC /* ExampleGeoJSONStyler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5FE164C5622D5ABA920992F /* ExampleGeoJSONStyler.swift */; };
 		B0A1D3E58CCB8244F30FBBF4 /* A2DBubbleProbeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73E26429303A139633A520F2 /* A2DBubbleProbeUITests.swift */; };
@@ -266,6 +270,7 @@
 		22DAB95E2A0955A2B3C56CBE /* BostonRoadsPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BostonRoadsPage.swift; sourceTree = "<group>"; };
 		235E67A1859B3CA8F12D37E8 /* GroundImageMapComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroundImageMapComponent.swift; sourceTree = "<group>"; };
 		247ED7633D70326148E9523A /* AnimationMapComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationMapComponent.swift; sourceTree = "<group>"; };
+		267F1A986056F2C0AEB8B43A /* ios-geopackage */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "ios-geopackage"; path = "../../ios-geopackage"; sourceTree = SOURCE_ROOT; };
 		26C59C5A1489A42CCB3E50B2 /* ClickCascadeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickCascadeUITests.swift; sourceTree = "<group>"; };
 		26DF0A51D488D517CEB4F0CF /* PMTilesPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PMTilesPage.swift; sourceTree = "<group>"; };
 		28D584010FF66C5D83365615 /* VectorTileMapPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VectorTileMapPage.swift; sourceTree = "<group>"; };
@@ -294,6 +299,7 @@
 		3FA9B83505BB7D9CA18E7A80 /* ArakawaFloodPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArakawaFloodPage.swift; sourceTree = "<group>"; };
 		3FAF468FB00E39057C7B9C96 /* StyleReloadPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleReloadPage.swift; sourceTree = "<group>"; };
 		400B3C529916452091CFBFCE /* KMLLayerMapPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KMLLayerMapPage.swift; sourceTree = "<group>"; };
+		413DA5A2B20403DB9EB81B89 /* GeoPackagePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeoPackagePage.swift; sourceTree = "<group>"; };
 		46BBC2F86CA38C49BDBE5331 /* FrameGapProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameGapProbe.swift; sourceTree = "<group>"; };
 		47498C58CDEE0E9CF7342A52 /* VisibleRegionMapComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisibleRegionMapComponent.swift; sourceTree = "<group>"; };
 		47EF2B7EE37AC5A382BFA399 /* SpiderfyUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpiderfyUITests.swift; sourceTree = "<group>"; };
@@ -314,6 +320,7 @@
 		547FD0EEDF06C0B7D0B3D8FD /* StreetTreeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreetTreeViewModel.swift; sourceTree = "<group>"; };
 		55FF87F1B16C72C5140C208F /* CameraRestrictionPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraRestrictionPage.swift; sourceTree = "<group>"; };
 		5675E69177526509D92883B2 /* ios-for-arcgis */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "ios-for-arcgis"; path = "../../ios-for-arcgis"; sourceTree = SOURCE_ROOT; };
+		57FBBB643643FBFEAA20954B /* GeoPackageFeaturesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeoPackageFeaturesModel.swift; sourceTree = "<group>"; };
 		5828B2F881475BCBDAA22B88 /* StyledInfoBubblePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyledInfoBubblePage.swift; sourceTree = "<group>"; };
 		596B67D7F433BEA427C799BF /* StoreInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreInfoView.swift; sourceTree = "<group>"; };
 		59A41E8801182242AA851AD7 /* ios-for-openmobilemaps */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "ios-for-openmobilemaps"; path = "../../ios-for-openmobilemaps"; sourceTree = SOURCE_ROOT; };
@@ -364,6 +371,7 @@
 		9E7427FE047591D7F0FA4A2B /* ProjectedCoordinatesPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectedCoordinatesPage.swift; sourceTree = "<group>"; };
 		9F08C283D5C6C6074AE89369 /* AntennaHorizonsPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AntennaHorizonsPage.swift; sourceTree = "<group>"; };
 		A243AD91D8C5452AD848138B /* CameraSyncArcGISUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraSyncArcGISUITests.swift; sourceTree = "<group>"; };
+		A26652318D715C60B9D97452 /* geopackage */ = {isa = PBXFileReference; lastKnownFileType = folder; name = geopackage; path = Resources/geopackage; sourceTree = SOURCE_ROOT; };
 		A58F15C0FEEEB504570717B7 /* AnimationMapPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationMapPage.swift; sourceTree = "<group>"; };
 		A7481221CBAA00A967FCA103 /* GeocellKeyProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeocellKeyProbe.swift; sourceTree = "<group>"; };
 		A7C78BFE289DDEEABFFDB4D9 /* AnimationPageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationPageViewModel.swift; sourceTree = "<group>"; };
@@ -469,11 +477,12 @@
 				6F54D000AA0F05FEF5CE7E1A /* MapConductorGeoJSON in Frameworks */,
 				FE7DB5E571C7BD47A5729A21 /* MapConductorKML in Frameworks */,
 				D65B9FDDBF8983CFCF3ED2F3 /* MapConductorPMTiles in Frameworks */,
-				34FB7D29521BEE34749D62EF /* MapConductorForHERE in Frameworks */,
-				1AAF7237622937ACB3D6450A /* MapConductorMarkerClustering in Frameworks */,
-				95BD2DCFD63A2F3BE74E16A4 /* GoogleMaps in Frameworks */,
-				158F95846F0B82C7D6338BC7 /* ZIPFoundation in Frameworks */,
-				7B5E37F4FDDA25ACC65BF388 /* FirebaseAppCheck in Frameworks */,
+				34FB7D29521BEE34749D62EF /* MapConductorGeoPackage in Frameworks */,
+				1AAF7237622937ACB3D6450A /* MapConductorForHERE in Frameworks */,
+				95BD2DCFD63A2F3BE74E16A4 /* MapConductorMarkerClustering in Frameworks */,
+				158F95846F0B82C7D6338BC7 /* GoogleMaps in Frameworks */,
+				7B5E37F4FDDA25ACC65BF388 /* ZIPFoundation in Frameworks */,
+				779C349E555BC912A0EC80E7 /* FirebaseAppCheck in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -706,6 +715,7 @@
 				3D353AB2349EB6B160C48A9E /* antennas */,
 				99AA0BECE6647A0364EAC3E5 /* arakawa */,
 				DD8DA9696617DF1FE2634A25 /* gbif-icons */,
+				A26652318D715C60B9D97452 /* geopackage */,
 				235AB049C99B9DBDDCB6F29D /* Benchmarks */,
 				03FE199E9B83358035F7AE46 /* Config */,
 				BF6BE4052C3F7CC23A00E56C /* Packages */,
@@ -887,6 +897,7 @@
 				59A41E8801182242AA851AD7 /* ios-for-openmobilemaps */,
 				2B9266EDD049DA45972FDCE9 /* ios-for-tomtom */,
 				7EE360DCB2F3547A51FBB17A /* ios-geojson */,
+				267F1A986056F2C0AEB8B43A /* ios-geopackage */,
 				115EEADF4253AE3F62E349B7 /* ios-heatmap */,
 				4B5FA1B6F9FF315058B30672 /* ios-kml */,
 				7105347887569C04EFF104DE /* ios-marker-clustering */,
@@ -918,6 +929,7 @@
 				01B266882CB9E97188B8EA65 /* cloud */,
 				D117084DE443652645EB3424 /* flood */,
 				91AB1698A5AEF08E05FCA0BD /* geojson */,
+				CDED75DA3A00EE61B05B57B6 /* geopackage */,
 				DD699D918DCB93A703C98F2E /* groundimage */,
 				9DECACA325A80E44CB913DE4 /* heatmap */,
 				39F582A0817A67535939DBAF /* hittest */,
@@ -958,6 +970,15 @@
 				E5292E6BFF99F6DD91FEBFA8 /* VectorTileStyleLoader.swift */,
 			);
 			path = vectortile;
+			sourceTree = "<group>";
+		};
+		CDED75DA3A00EE61B05B57B6 /* geopackage */ = {
+			isa = PBXGroup;
+			children = (
+				57FBBB643643FBFEAA20954B /* GeoPackageFeaturesModel.swift */,
+				413DA5A2B20403DB9EB81B89 /* GeoPackagePage.swift */,
+			);
+			path = geopackage;
 			sourceTree = "<group>";
 		};
 		D117084DE443652645EB3424 /* flood */ = {
@@ -1236,6 +1257,7 @@
 				A2893889C0B45F35A8DB0C4B /* MapConductorGeoJSON */,
 				D1071D3ED1AFC20892E4FF58 /* MapConductorKML */,
 				ADB9B00EA0A6753D0AB9CFFA /* MapConductorPMTiles */,
+				923A71A65AC71F180827903A /* MapConductorGeoPackage */,
 				C8D5A9C0CCED6456B3D81D24 /* MapConductorForHERE */,
 				22BC8FB0708860F782AD73DF /* MapConductorMarkerClustering */,
 				F67792B83660D03AE335EDCD /* GoogleMaps */,
@@ -1313,6 +1335,7 @@
 				9054F334F672A595D3EBBA35 /* XCLocalSwiftPackageReference "../../ios-for-openmobilemaps" */,
 				BD32CF317AE66D8094450F62 /* XCLocalSwiftPackageReference "../../ios-for-tomtom" */,
 				6B10040E7BDD9BBC60A8E023 /* XCLocalSwiftPackageReference "../../ios-geojson" */,
+				A38DAA5E23C4B8EFD432E5FD /* XCLocalSwiftPackageReference "../../ios-geopackage" */,
 				942816B2270F970F8C62B71B /* XCLocalSwiftPackageReference "../../ios-heatmap" */,
 				8687AE3704EDFA8ED20AA08F /* XCLocalSwiftPackageReference "../../ios-kml" */,
 				05117C6470473D852EB5AD45 /* XCLocalSwiftPackageReference "../../ios-marker-clustering" */,
@@ -1341,6 +1364,7 @@
 				BC3E4A0045A6ACDD9EF8968F /* antennas in Resources */,
 				DDC0C620A2D9291B937030D7 /* arakawa in Resources */,
 				2C7862C471674A8D4090E4C5 /* gbif-icons in Resources */,
+				2E81C05C7414F0A1F77187ED /* geopackage in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1409,6 +1433,8 @@
 				E6D92F9BDFD1FA10AF1F2034 /* GbifBiodiversityPage.swift in Sources */,
 				8B2CFDDA49C69D6BBF3D0A10 /* GbifTaxa.swift in Sources */,
 				5FB3C13BA06F1482B4661242 /* GeoJSONLayerMapPage.swift in Sources */,
+				ABCCDC2A411C31CE8D44F495 /* GeoPackageFeaturesModel.swift in Sources */,
+				22640511EAD06916046A63E8 /* GeoPackagePage.swift in Sources */,
 				10E5AF39816AAE3BD1C04F18 /* GroundImageMapComponent.swift in Sources */,
 				F8D38831B9AFBC8150987736 /* GroundImageMapPage.swift in Sources */,
 				72BDA654C664E0E9D9567BB1 /* GroundImagePageViewModel.swift in Sources */,
@@ -1911,6 +1937,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "../../ios-for-mapkit";
 		};
+		A38DAA5E23C4B8EFD432E5FD /* XCLocalSwiftPackageReference "../../ios-geopackage" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../ios-geopackage";
+		};
 		AD164C64C62ED307B56C28E4 /* XCLocalSwiftPackageReference "../../ios-for-arcgis" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "../../ios-for-arcgis";
@@ -2009,6 +2039,10 @@
 		7D730C3AFB56BCACB70D7B43 /* MapConductorForTomTom */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = MapConductorForTomTom;
+		};
+		923A71A65AC71F180827903A /* MapConductorGeoPackage */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MapConductorGeoPackage;
 		};
 		A2893889C0B45F35A8DB0C4B /* MapConductorGeoJSON */ = {
 			isa = XCSwiftPackageProductDependency;
