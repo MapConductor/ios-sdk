@@ -154,6 +154,7 @@
 		A9C8A1EB33F4415715662530 /* MarkerGpuDrawProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA484B46FE88ED8E4C6AD9D /* MarkerGpuDrawProbe.swift */; };
 		AA4893EDEE9ED83024F91791 /* PostOfficeClusterPageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2AB39A80E3A5C65B944467 /* PostOfficeClusterPageViewModel.swift */; };
 		AB3A278E630050C0B69D29C9 /* MapConductorHeatmap in Frameworks */ = {isa = PBXBuildFile; productRef = DF824C7DFDFC731E797795D6 /* MapConductorHeatmap */; };
+		ABCCDC2A411C31CE8D44F495 /* GeoPackageFeaturesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57FBBB643643FBFEAA20954B /* GeoPackageFeaturesModel.swift */; };
 		ADE363FE4E267A419E092090 /* OfflineMapPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49DFB98F45A3801887797002 /* OfflineMapPage.swift */; };
 		B010C23C9F28D88F616EACBC /* ExampleGeoJSONStyler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5FE164C5622D5ABA920992F /* ExampleGeoJSONStyler.swift */; };
 		B0A1D3E58CCB8244F30FBBF4 /* A2DBubbleProbeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73E26429303A139633A520F2 /* A2DBubbleProbeUITests.swift */; };
@@ -319,6 +320,7 @@
 		547FD0EEDF06C0B7D0B3D8FD /* StreetTreeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreetTreeViewModel.swift; sourceTree = "<group>"; };
 		55FF87F1B16C72C5140C208F /* CameraRestrictionPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraRestrictionPage.swift; sourceTree = "<group>"; };
 		5675E69177526509D92883B2 /* ios-for-arcgis */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "ios-for-arcgis"; path = "../../ios-for-arcgis"; sourceTree = SOURCE_ROOT; };
+		57FBBB643643FBFEAA20954B /* GeoPackageFeaturesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeoPackageFeaturesModel.swift; sourceTree = "<group>"; };
 		5828B2F881475BCBDAA22B88 /* StyledInfoBubblePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyledInfoBubblePage.swift; sourceTree = "<group>"; };
 		596B67D7F433BEA427C799BF /* StoreInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreInfoView.swift; sourceTree = "<group>"; };
 		59A41E8801182242AA851AD7 /* ios-for-openmobilemaps */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "ios-for-openmobilemaps"; path = "../../ios-for-openmobilemaps"; sourceTree = SOURCE_ROOT; };
@@ -973,6 +975,7 @@
 		CDED75DA3A00EE61B05B57B6 /* geopackage */ = {
 			isa = PBXGroup;
 			children = (
+				57FBBB643643FBFEAA20954B /* GeoPackageFeaturesModel.swift */,
 				413DA5A2B20403DB9EB81B89 /* GeoPackagePage.swift */,
 			);
 			path = geopackage;
@@ -1430,6 +1433,7 @@
 				E6D92F9BDFD1FA10AF1F2034 /* GbifBiodiversityPage.swift in Sources */,
 				8B2CFDDA49C69D6BBF3D0A10 /* GbifTaxa.swift in Sources */,
 				5FB3C13BA06F1482B4661242 /* GeoJSONLayerMapPage.swift in Sources */,
+				ABCCDC2A411C31CE8D44F495 /* GeoPackageFeaturesModel.swift in Sources */,
 				22640511EAD06916046A63E8 /* GeoPackagePage.swift in Sources */,
 				10E5AF39816AAE3BD1C04F18 /* GroundImageMapComponent.swift in Sources */,
 				F8D38831B9AFBC8150987736 /* GroundImageMapPage.swift in Sources */,
