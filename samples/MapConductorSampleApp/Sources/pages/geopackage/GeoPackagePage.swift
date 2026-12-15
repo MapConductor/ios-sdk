@@ -11,12 +11,13 @@ import MapConductorForMappls
 import MapConductorForOpenMobileMaps
 import MapConductorForTomTom
 import MapConductorGeoPackage
+import MapConductorVectorTile
 import SwiftUI
 
 /**
  Shows every layer of a GeoPackage on whichever map is chosen: its tile table
- with `GeoPackageRasterLayer`, its feature tables through a `geopackage://`
- vector style (``GeoPackageFeaturesModel``).
+ with `GeoPackageRasterLayer`, its feature tables with `VectorTileLayer` and a
+ `geopackage://` source (``GeoPackageFeaturesModel/style(path:tables:)``).
 
  The area around Tokyo Station in one 4.2 MB GeoPackage, two kinds of layer
  side by side in `gpkg_contents`:
@@ -122,8 +123,16 @@ struct GeoPackagePage: View {
                             }
                         )
                     }
-                    for state in features.layers {
-                        RasterLayer(state: state)
+                    if let file = Self.file, !shownFeatureTables.isEmpty {
+                        VectorTileLayer(
+                            style: GeoPackageFeaturesModel.style(path: file.path, tables: shownFeatureTables),
+                            zIndex: 1,
+                            onDiagnostics: { lines in
+                                if let line = lines.last(where: { $0.contains("GeoPackage") || $0.contains("could not") }) {
+                                    message = line
+                                }
+                            }
+                        )
                     }
                 }
 
@@ -181,13 +190,7 @@ struct GeoPackagePage: View {
         .task {
             guard let file = Self.file else { return }
             await features.open(path: file.path)
-            await features.show(path: file.path, tables: shownFeatureTables)
         }
-        .onChange(of: hidden) { _ in
-            guard let file = Self.file else { return }
-            Task { await features.show(path: file.path, tables: shownFeatureTables) }
-        }
-        .onDisappear { features.dispose() }
     }
 
     /// The tile table of the file, from gpkg_contents.
