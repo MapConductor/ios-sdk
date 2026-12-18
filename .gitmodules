@@ -73,3 +73,6 @@
 [submodule "ios-geopackage"]
 	path = ios-geopackage
 	url = git@github.com:MapConductor/ios-geopackage.git
+[submodule "parity"]
+	path = parity
+	url = git@github.com:MapConductor/parity.git
