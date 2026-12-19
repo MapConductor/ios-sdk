@@ -38,7 +38,12 @@ DESTINATION="generic/platform=iOS Simulator"
 # module ディレクトリ → .swiftinterface に載るモジュール名。
 # ここに無いディレクトリは対象外（ios-maps-sdk は Google 提供のミラーなので入れない）。
 MODULES=(
+  # ios-sdk-core は 3 モジュール。MapConductorCore は残り 2 つを再公開するだけ
+  # （段 3b、MapConductor/parity PLAN.md）。同じディレクトリを並べると 1 回の
+  # ビルドからそれぞれの .swiftinterface を取る。
   "ios-sdk-core:MapConductorCore"
+  "ios-sdk-core:MapConductorFoundation"
+  "ios-sdk-core:MapConductorSwiftUI"
   "ios-for-arcgis:MapConductorForArcGIS"
   "ios-for-googlemaps:MapConductorForGoogleMaps"
   "ios-for-here:MapConductorForHERE"
@@ -82,16 +87,17 @@ usage() {
   exit 2
 }
 
-module_name_of() {
+# ディレクトリ → そこから取るモジュール名（1 行に 1 つ）。
+module_names_of() {
   local dir="$1"
-  local entry
+  local entry found=1
   for entry in "${MODULES[@]}"; do
     if [ "${entry%%:*}" = "$dir" ]; then
       echo "${entry#*:}"
-      return 0
+      found=0
     fi
   done
-  return 1
+  return "$found"
 }
 
 scheme_of() {
@@ -139,7 +145,9 @@ run() {
   local targets=("$@")
   if [ "${#targets[@]}" -eq 0 ]; then
     local entry
-    for entry in "${MODULES[@]}"; do targets+=("${entry%%:*}"); done
+    for entry in "${MODULES[@]}"; do
+      case " ${targets[*]-} " in *" ${entry%%:*} "*) ;; *) targets+=("${entry%%:*}") ;; esac
+    done
   fi
 
   mkdir -p "$DERIVED_DATA"
@@ -147,7 +155,8 @@ run() {
   local dir module baseline actual
 
   for dir in "${targets[@]}"; do
-    if ! module="$(module_name_of "$dir")"; then
+    local modules
+    if ! modules="$(module_names_of "$dir")"; then
       echo "unknown module: $dir" >&2
       failed=1
       continue
@@ -157,6 +166,7 @@ run() {
       continue
     fi
 
+    for module in $modules; do
     echo "==> $dir ($module)"
     if ! actual="$(generate_surface "$dir" "$module")"; then
       failed=1
@@ -184,6 +194,7 @@ run() {
         fi
         ;;
     esac
+    done
   done
 
   return "$failed"
