@@ -124,6 +124,8 @@ struct CircleMapPage: View {
                     Text(viewModel.message)
                         .font(.subheadline)
                         .foregroundColor(.secondary)
+                        // UI テスト（OverlayClickUITests）が読む。
+                        .accessibilityIdentifier("circleClickResult")
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text(String(format: "Fill Opacity: %.1f", viewModel.fillOpacity))

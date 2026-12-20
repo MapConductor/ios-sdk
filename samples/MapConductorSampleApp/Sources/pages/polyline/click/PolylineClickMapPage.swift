@@ -124,6 +124,12 @@ struct PolylineClickMapPage: View {
                     Text("Tap on the curved polyline. A marker would be placed on the tapped polyline.")
                         .font(.subheadline)
                         .foregroundColor(.secondary)
+
+                    // One marker per delivered click. The UI test (OverlayClickUITests) reads it.
+                    Text("Taps: \(viewModel.markers.count)")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                        .accessibilityIdentifier("polylineClickCount")
                 }
                 .padding(16)
                 .background(Color(UIColor.systemBackground).opacity(0.95))

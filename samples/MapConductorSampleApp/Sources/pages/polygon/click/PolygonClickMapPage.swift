@@ -134,6 +134,8 @@ struct PolygonClickMapPage: View {
                                 InfoBubble(marker: marker) {
                                     Text(viewModel.message)
                                         .foregroundColor(.black)
+                                        // UI テスト（OverlayClickUITests）が読む。
+                                        .accessibilityIdentifier("polygonClickResult")
                                 }
                             ]
                         }

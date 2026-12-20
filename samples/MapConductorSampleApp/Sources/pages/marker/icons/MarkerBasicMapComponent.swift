@@ -59,6 +59,8 @@ struct MarkerBasicMapComponent: View {
                     Spacer()
                     Text(snippet)
                         .font(.system(size: 12, design: .monospaced))
+                        // UI テスト（OverlayClickUITests）が読む。
+                        .accessibilityIdentifier("markerClickSnippet")
                         .padding(12)
                         .background(Color(UIColor.systemBackground).opacity(0.95))
                         .cornerRadius(8)
