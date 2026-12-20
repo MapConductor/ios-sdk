@@ -157,6 +157,8 @@ struct GroundImageMapPage: View {
                         Text(message)
                             .font(.subheadline)
                             .foregroundColor(.primary)
+                            // UI テスト（OverlayClickUITests）が読む。
+                            .accessibilityIdentifier("groundImageClickResult")
                     }
                 }
                 .padding(16)
