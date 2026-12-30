@@ -23,8 +23,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Esri/arcgis-maps-sdk-swift",
       "state" : {
-        "revision" : "fbd6c04e9c5b94af6556488de1e770bacf44fc3a",
-        "version" : "300.1.0"
+        "revision" : "7d9ef262c948c3b351bd63fb43eadff620245385",
+        "version" : "300.2.0"
       }
     },
     {
@@ -104,8 +104,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/googlemaps/ios-maps-sdk",
       "state" : {
-        "revision" : "e096f5c46d84c01c0a0a55df7263d5c6631535d6",
-        "version" : "11.2.0"
+        "revision" : "0a12af046bb5c5dec6b600e23f251d2e610596b1",
+        "version" : "11.4.0"
       }
     },
     {
@@ -122,8 +122,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/MetamediaTechnology/longdo-map-ios-framework",
       "state" : {
-        "revision" : "e76b17a0183c15e9c7738823d6bda99668aa7089",
-        "version" : "4.1.4"
+        "revision" : "4792dba8e1d92a9d696de44237066dbad1929d9a",
+        "version" : "4.2.0"
       }
     },
     {
@@ -131,8 +131,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/mapbox/mapbox-common-ios.git",
       "state" : {
-        "revision" : "091b068ad613d75c7e1a3aa3768c2201b37ca9eb",
-        "version" : "24.34.2"
+        "revision" : "17475d08319cb6fd1630328ea1752ddd6116f610",
+        "version" : "24.37.1"
       }
     },
     {
@@ -140,8 +140,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/mapbox/mapbox-core-maps-ios.git",
       "state" : {
-        "revision" : "b5e7080c8c6ca74bffc8e40e37794bd18b2053a8",
-        "version" : "11.34.2"
+        "revision" : "4d6668fc3d1a0bc86cc4226bcd81ec76eb9f5ec2",
+        "version" : "11.37.1"
       }
     },
     {
@@ -149,8 +149,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/mapbox/mapbox-maps-ios-binary",
       "state" : {
-        "revision" : "c2cbed3896c78d4a103e7dbece8dea851cc81ed7",
-        "version" : "11.34.2"
+        "revision" : "226bbd5b0d9af31f8f42545fed2123e57549aa91",
+        "version" : "11.37.1"
       }
     },
     {
@@ -158,8 +158,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/maplibre/maplibre-gl-native-distribution",
       "state" : {
-        "revision" : "c2e6e6bd24efa037a8ab13463d8ad047b929eb9f",
-        "version" : "7.0.0"
+        "revision" : "51a47dd173ffa4218826e1631b560bb1143f528a",
+        "version" : "7.1.0"
       }
     },
     {
