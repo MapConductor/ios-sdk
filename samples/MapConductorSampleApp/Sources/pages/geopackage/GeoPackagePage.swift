@@ -29,6 +29,9 @@ import SwiftUI
    1.5 km square: GSI's experimental vector tiles at z16 through `ogr2ogr`,
    each with the R-tree GDAL writes.
 
+ Tapping a feature shows its table and name in a bubble: `VectorTileLayer`'s
+ `onClick` reads the feature under the tap from the same file.
+
  It ships with the app and is read where it lies, a page at a time; a remote
  file (`https://…/x.gpkg`) is read the same way with HTTP Range requests.
 
@@ -42,6 +45,8 @@ struct GeoPackagePage: View {
     @State private var opacity: Double = 1.0
     @State private var message: String?
     @State private var hidden: Set<String> = []
+    /// The feature last tapped, and where.
+    @State private var selected: (feature: VectorTileFeature, position: GeoPoint)?
     @StateObject private var features = GeoPackageFeaturesModel()
 
     @StateObject private var googleState: GoogleMapViewState
@@ -107,7 +112,9 @@ struct GeoPackagePage: View {
                     mapTilerState: mapTilerState,
                     longdoState: longdoState,
                     openMobileMapsState: openMobileMapsState,
-                    mapplsState: mapplsState
+                    mapplsState: mapplsState,
+                    // Heard before the layer's onClick: a tap on nothing closes the bubble.
+                    onMapClick: { _ in selected = nil }
                 ) {
                     // Kept mounted and hidden rather than removed, so showing it
                     // again reads nothing; the features stay above it by zIndex.
@@ -131,8 +138,14 @@ struct GeoPackagePage: View {
                                 if let line = lines.last(where: { $0.contains("GeoPackage") || $0.contains("could not") }) {
                                     message = line
                                 }
-                            }
+                            },
+                            onClick: { feature, position in selected = (feature, position) }
                         )
+                    }
+                    if let selected {
+                        InfoBubble(position: selected.position, contentPadding: 8) {
+                            GeoPackageFeatureInfo(feature: selected.feature)
+                        }
                     }
                 }
 
@@ -201,5 +214,31 @@ struct GeoPackagePage: View {
     /// The feature tables to draw, in gpkg_contents order.
     private var shownFeatureTables: [String] {
         features.contents.map(\.tableName).filter { features.featureTables.contains($0) && !hidden.contains($0) }
+    }
+}
+
+/// A tapped feature: its table, and its name when it has one.
+private struct GeoPackageFeatureInfo: View {
+    let feature: VectorTileFeature
+
+    /// The attribute that reads as the feature's name: GSI's `knj` (a
+    /// label's text) or a `name`; nil when it has neither.
+    private var name: String? {
+        for property in feature.properties where ["knj", "name"].contains(property.name.lowercased()) {
+            if case let .text(text) = property.value, !text.isEmpty { return text }
+        }
+        return nil
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("\(feature.sourceLayer) #\(feature.id.map(String.init) ?? "-")")
+                .font(.caption.bold())
+            if let name {
+                Text(name).font(.caption)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("geopackage-feature-info")
     }
 }
