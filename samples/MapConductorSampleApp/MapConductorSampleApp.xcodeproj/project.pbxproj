@@ -1977,7 +1977,7 @@
 			repositoryURL = "https://github.com/googlemaps/ios-maps-sdk";
 			requirement = {
 				kind = exactVersion;
-				version = 11.2.0;
+				version = 11.4.0;
 			};
 		};
 		59FCAB64DCAE31AA7CBC41C8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
