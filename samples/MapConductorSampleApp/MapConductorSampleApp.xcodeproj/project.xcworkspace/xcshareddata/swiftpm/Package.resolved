@@ -226,6 +226,15 @@
       }
     },
     {
+      "identity" : "tomtom-sdk-spm-core",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/tomtom-international/tomtom-sdk-spm-core",
+      "state" : {
+        "revision" : "b9ab157d2c18aa4e3a69c2667e655ee7bde9ac8a",
+        "version" : "0.76.2"
+      }
+    },
+    {
       "identity" : "turf-swift",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/mapbox/turf-swift.git",

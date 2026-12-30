@@ -34,6 +34,10 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DERIVED_DATA="${MAPCONDUCTOR_API_DERIVED_DATA:-${TMPDIR:-/tmp}/mapconductor-api-surface}"
 DESTINATION="generic/platform=iOS Simulator"
+# 読むのは arm64 の .swiftinterface だけなので arm64 だけをビルドする。
+# TomTom 0.76 の SPM 版はシミュレータ用に arm64 しか入っておらず、
+# 既定の arm64 + x86_64 だと x86_64 側で "unsupported Swift architecture" になる。
+ARCHS_TO_BUILD="${MAPCONDUCTOR_API_ARCHS:-arm64}"
 
 # module ディレクトリ → .swiftinterface に載るモジュール名。
 # ここに無いディレクトリは対象外（ios-maps-sdk は Google 提供のミラーなので入れない）。
@@ -117,6 +121,7 @@ generate_surface() {
       -destination "$DESTINATION" \
       -derivedDataPath "$DERIVED_DATA/$dir" \
       BUILD_LIBRARY_FOR_DISTRIBUTION=YES \
+      ARCHS="$ARCHS_TO_BUILD" \
       build ) > "$DERIVED_DATA/$dir.log" 2>&1 || {
     echo "  ! ビルドに失敗しました。ログ: $DERIVED_DATA/$dir.log" >&2
     return 1
